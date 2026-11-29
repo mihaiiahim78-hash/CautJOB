@@ -60,7 +60,40 @@
             font-size: 1.05rem;
             color: #cbd5e1;
             max-width: 650px;
-            margin: 0 auto;
+            margin: 0 auto 1.2rem;
+        }
+        .app-download-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.7rem 1.35rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+            transition: background-color 0.2s, transform 0.15s;
+            cursor: pointer;
+            border: none;
+        }
+        .app-download-bar:hover {
+            background: #15803d;
+            transform: translateY(-1px);
+        }
+        .tiktok-hint {
+            display: none;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            max-width: 620px;
+            margin: 0.85rem auto 0;
+            text-align: left;
         }
         .container {
             max-width: 1020px;
@@ -152,16 +185,16 @@
         .btn-contact {
             display: inline-block;
             margin-top: 1rem;
-            background-color: #16a34a;
+            background-color: #0f172a;
             color: #ffffff;
             text-decoration: none;
             padding: 0.75rem 1.4rem;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
         .btn-contact:hover {
-            background-color: #15803d;
+            background-color: #1e293b;
         }
         .review-form-grid {
             display: grid;
@@ -233,6 +266,18 @@
         </div>
         <h1 id="heroTitle">JobiQ — Cariera ta, fără compromisuri</h1>
         <p id="heroSub">Găsește direct anunțuri individuale de angajare și citește recenzii verificate despre angajatori.</p>
+
+        <div id="downloadContainer">
+            <a href="https://github.com/mihaiiahim78-hash/CautJOB/releases/download/v1.0/app-release.apk"
+               class="app-download-bar"
+               id="btnDownloadApk"
+               onclick="handleApkDownload(event)">
+                📲 Descarcă Aplicația JobiQ (Android)
+            </a>
+            <div id="tiktokBrowserTip" class="tiktok-hint">
+                ⚠️ Ești în browserul intern din TikTok/Instagram, care blochează descărcările directe. Apasă pe cele <strong>3 puncte (⋮ / •••) din colțul din dreapta sus</strong> și alege <strong>„Deschide în browser” (Open in browser)</strong>, apoi apasă din nou pe butonul verde de descărcare!
+            </div>
+        </div>
     </header>
 
     <div class="container">
@@ -246,10 +291,10 @@
             <h2 id="searchTitle">Căutare Directă Anunțuri Individuale</h2>
             <div class="search-grid">
                 <div class="form-group">
-                    <label for="jobCountry" id="lblCountry">Țară</label>
+                    <label for="jobCountry" id="lblCountry">Țara de căutare</label>
                     <select id="jobCountry">
                         <option value="ro">🇷🇴 România</option>
-                        <option value="hu">🇭🇺 Ungaria</option>
+                        <option value="hu">🇭🇺 Ungaria (Magyarország)</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -332,16 +377,16 @@
         </div>
 
         <div id="tab-gdpr" class="card" style="display: none;">
-            <h2 id="gdprTitle">Politică GDPR & Protecția Datelor</h2>
+            <h2 id="gdprHeading">Politică GDPR & Protecția Datelor</h2>
             <p id="gdprP1" style="margin-bottom: 0.8rem;"><strong>1. Ce date colectăm:</strong> Platforma JobiQ nu solicită crearea unui cont pentru căutarea anunțurilor de angajare. Pentru secțiunea de recenzii, colectăm numele, orașul, nota, comentariul și numărul de telefon exclusiv pentru validarea autenticității recenziei.</p>
             <p id="gdprP2" style="margin-bottom: 0.8rem;"><strong>2. Confidențialitatea numărului de telefon:</strong> Numărul de telefon este protejat la nivel de bază de date (Row Level Security) și nu este niciodată afișat public sau vândut către terți.</p>
-            <p id="gdprP3" style="margin-bottom: 0.8rem;"><strong>3. Moderare, dreptul la ștergere & colaborări:</strong> Toate recenziile sunt verificate manual înainte de publicare. Pentru ștergerea datelor, întrebări sau colaborări comerciale, ne poți scrie direct la adresa <strong>contact.jobiq@gmail.com</strong>.</p>
-            <a href="mailto:contact.jobiq@gmail.com?subject=Contact%20JobiQ" class="btn-contact" id="btnContact">✉️ Contactează-ne: contact.jobiq@gmail.com</a>
+            <p id="gdprP3"><strong>3. Moderare, ștergere și colaborări:</strong> Toate recenziile sunt verificate manual înainte de publicare. Pentru modificarea/ștergerea datelor sau pentru colaborări și promovare, ne poți contacta oricând pe email.</p>
+            <a href="mailto:contact.jobiq@gmail.com?subject=Contact%20JobiQ" class="btn-contact" id="btnContactEmail">✉️ Contact / Colaborări: contact.jobiq@gmail.com</a>
         </div>
     </div>
 
     <footer>
-        &copy; 2026 JobiQ România. Toate drepturile rezervate. | Platformă securizată & conformă GDPR.
+        &copy; 2026 JobiQ. Toate drepturile rezervate. | Platformă securizată & conformă GDPR.
     </footer>
 
     <script>
@@ -350,6 +395,35 @@
         let db = null;
         if (window.supabase && SUPABASE_ANON_KEY !== 'LIPESTE_CHEIA_AICI') {
             db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+
+        function isInAppBrowser() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera || '';
+            return /BytedanceWebview|TikTok|musical_ly|Instagram|FBAN|FBAV/i.test(ua);
+        }
+
+        function isRunningInsideApk() {
+            const ua = navigator.userAgent || '';
+            return /; wv\)/i.test(ua) && !isInAppBrowser();
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            if (isRunningInsideApk()) {
+                const dlContainer = document.getElementById('downloadContainer');
+                if (dlContainer) dlContainer.style.display = 'none';
+            } else if (isInAppBrowser()) {
+                const tip = document.getElementById('tiktokBrowserTip');
+                if (tip) tip.style.display = 'block';
+            }
+        });
+
+        function handleApkDownload(e) {
+            if (isInAppBrowser()) {
+                e.preventDefault();
+                const tip = document.getElementById('tiktokBrowserTip');
+                if (tip) tip.style.display = 'block';
+                alert('Aplicația TikTok/Instagram blochează descărcările directe. Apasă pe cele 3 puncte (⋮) din colțul din dreapta sus și alege „Deschide în browser” (Chrome), apoi apasă din nou pe buton!');
+            }
         }
 
         function switchTab(tabName, btn) {
@@ -372,12 +446,10 @@
                 alert('Te rugăm să introduci cel puțin o funcție sau un oraș.');
                 return;
             }
-            let fullQuery = '';
-            if (country === 'hu') {
-                fullQuery = `${job} ${city} ${type} (állás OR munka OR fizetés OR jelentkezés) (site:profession.hu OR site:jooble.org OR site:cvonline.hu OR site:jobline.hu)`.trim();
-            } else {
-                fullQuery = `${job} ${city} ${type} (angajez OR angajeaza OR aplica OR salariu OR CV) -inurl:categorie -inurl:lista -inurl:toate`.trim();
-            }
+            let keywords = country === 'hu'
+                ? '(állás OR munka OR jelentkezés OR fizetés)'
+                : '(angajez OR angajeaza OR aplica OR salariu OR CV)';
+            let fullQuery = `${job} ${city} ${type} ${keywords} -inurl:categorie -inurl:lista -inurl:toate`.trim();
             if (window.google && google.search && google.search.cse) {
                 const element = google.search.cse.element.getElement('jobiqSearch');
                 if (element) {
@@ -418,12 +490,12 @@
             const comment = document.getElementById('revComment').value.trim();
 
             if (!/^(07[0-9]{8}|(\+36|06)[0-9]{8,9})$/.test(phone)) {
-                showAlert('Te rugăm să introduci un număr de telefon mobil valid (ex: 0740123456).', false);
+                showAlert('Te rugăm să introduci un număr de telefon mobil valid (România: 07xxxxxxxx sau Ungaria: 06xxxxxxxxx).', false);
                 return;
             }
 
             if (!db) {
-                showAlert('Conexiunea la baza de date nu este configurată încă (lipsește cheia Supabase).', false);
+                showAlert('Conexiunea la baza de date nu este configurată încă.', false);
                 return;
             }
 
@@ -504,61 +576,65 @@
                 ro: {
                     heroTitle: 'JobiQ — Cariera ta, fără compromisuri',
                     heroSub: 'Găsește direct anunțuri individuale de angajare și citește recenzii verificate despre angajatori.',
+                    btnDl: '📲 Descarcă Aplicația JobiQ (Android)',
                     tabJobs: 'Caută Joburi',
                     tabRev: 'Recenzii Angajatori',
                     tabGdpr: 'GDPR & Contact',
                     searchTitle: 'Căutare Directă Anunțuri Individuale',
-                    lblCountry: 'Țară',
+                    lblCountry: 'Țara de căutare',
                     lblJob: 'Funcție / Meserie',
                     lblCity: 'Oraș',
                     lblType: 'Program de lucru',
                     btnSearch: 'Caută',
-                    gdprTitle: 'Politică GDPR & Protecția Datelor',
-                    gdprP1: '<strong>1. Ce date colectăm:</strong> Platforma JobiQ nu solicită crearea unui cont pentru căutarea anunțurilor de angajare. Pentru secțiunea de recenzii, colectăm numele, orașul, nota, comentariul și numărul de telefon exclusiv pentru validarea autenticității recenziei.',
-                    gdprP2: '<strong>2. Confidențialitatea numărului de telefon:</strong> Numărul de telefon este protejat la nivel de bază de date (Row Level Security) și nu este niciodată afișat public sau vândut către terți.',
-                    gdprP3: '<strong>3. Moderare, dreptul la ștergere & colaborări:</strong> Toate recenziile sunt verificate manual înainte de publicare. Pentru ștergerea datelor, întrebări sau colaborări comerciale, ne poți scrie direct la adresa <strong>contact.jobiq@gmail.com</strong>.',
-                    btnContact: '✉️ Contactează-ne: contact.jobiq@gmail.com'
+                    gdprHeading: 'Politică GDPR & Protecția Datelor',
+                    gdprP1: '1. Ce date colectăm: Platforma JobiQ nu solicită crearea unui cont pentru căutarea anunțurilor de angajare. Pentru secțiunea de recenzii, colectăm numele, orașul, nota, comentariul și numărul de telefon exclusiv pentru validarea autenticității recenziei.',
+                    gdprP2: '2. Confidențialitatea numărului de telefon: Numărul de telefon este protejat la nivel de bază de date (Row Level Security) și nu este niciodată afișat public sau vândut către terți.',
+                    gdprP3: '3. Moderare, ștergere și colaborări: Toate recenziile sunt verificate manual înainte de publicare. Pentru modificarea/ștergerea datelor sau pentru colaborări și promovare, ne poți contacta oricând pe email.',
+                    btnContact: '✉️ Contact / Colaborări: contact.jobiq@gmail.com'
                 },
                 en: {
                     heroTitle: 'JobiQ — Your career, without compromise',
                     heroSub: 'Find direct individual job listings and read verified employer reviews.',
+                    btnDl: '📲 Download JobiQ App (Android)',
                     tabJobs: 'Search Jobs',
                     tabRev: 'Employer Reviews',
                     tabGdpr: 'GDPR & Contact',
                     searchTitle: 'Direct Individual Job Search',
-                    lblCountry: 'Country',
+                    lblCountry: 'Search Country',
                     lblJob: 'Role / Position',
                     lblCity: 'City',
                     lblType: 'Work Schedule',
                     btnSearch: 'Search',
-                    gdprTitle: 'GDPR Policy & Data Protection',
-                    gdprP1: '<strong>1. Data we collect:</strong> JobiQ does not require an account to search job listings. For the reviews section, we collect your name, city, rating, comment, and phone number strictly to verify review authenticity.',
-                    gdprP2: '<strong>2. Phone number confidentiality:</strong> Your phone number is protected at database level (Row Level Security) and is never displayed publicly or sold to third parties.',
-                    gdprP3: '<strong>3. Moderation, deletion rights & partnerships:</strong> All reviews are manually verified before publication. For data removal, questions, or business partnerships, email us at <strong>contact.jobiq@gmail.com</strong>.',
-                    btnContact: '✉️ Contact us: contact.jobiq@gmail.com'
+                    gdprHeading: 'GDPR & Data Protection Policy',
+                    gdprP1: '1. Data we collect: JobiQ does not require an account to search job listings. For the reviews section, we collect your name, city, rating, comment, and phone number strictly to verify review authenticity.',
+                    gdprP2: '2. Phone number privacy: Your phone number is protected at the database level (Row Level Security) and is never publicly displayed or sold to third parties.',
+                    gdprP3: '3. Moderation, deletion & partnerships: All reviews are manually verified before publication. For data removal or business partnerships, contact us anytime via email.',
+                    btnContact: '✉️ Contact / Partnerships: contact.jobiq@gmail.com'
                 },
                 hu: {
                     heroTitle: 'JobiQ — Karriered kompromisszumok nélkül',
                     heroSub: 'Keress közvetlen álláshirdetéseket és olvass ellenőrzött munkáltatói véleményeket.',
+                    btnDl: '📲 JobiQ Alkalmazás Letöltése (Android)',
                     tabJobs: 'Álláskeresés',
                     tabRev: 'Munkáltatói vélemények',
-                    tabGdpr: 'GDPR & Kapcsolat',
+                    tabGdpr: 'GDPR és Kapcsolat',
                     searchTitle: 'Közvetlen egyéni álláskeresés',
-                    lblCountry: 'Ország',
+                    lblCountry: 'Keresési ország',
                     lblJob: 'Munkakör / Szakma',
                     lblCity: 'Város',
                     lblType: 'Munkaidő',
                     btnSearch: 'Keresés',
-                    gdprTitle: 'GDPR Adatvédelmi Tájékoztató',
-                    gdprP1: '<strong>1. Gyűjtött adatok:</strong> A JobiQ nem igényel fiók létrehozását az álláskereséshez. A vélemények beküldéséhez a nevet, várost, értékelést, megjegyzést és telefonszámot kizárólag a vélemény valódiságának ellenőrzésére gyűjtjük.',
-                    gdprP2: '<strong>2. Telefonszám bizalmas kezelése:</strong> A telefonszám adatbázis szinten védett (Row Level Security), soha nem jelenik meg nyilvánosan és nem adjuk át harmadik félnek.',
-                    gdprP3: '<strong>3. Moderálás, törlési jog & együttműködés:</strong> Minden véleményt manuálisan ellenőrzünk közzététel előtt. Adattörléssel, kérdésekkel vagy együttműködéssel kapcsolatban írj nekünk: <strong>contact.jobiq@gmail.com</strong>.',
-                    btnContact: '✉️ Kapcsolat: contact.jobiq@gmail.com'
+                    gdprHeading: 'GDPR és Adatvédelmi Szabályzat',
+                    gdprP1: '1. Gyűjtött adatok: A JobiQ nem igényel regisztrációt az álláskereséshez. A vélemények beküldéséhez a nevet, várost, értékelést, hozzászólást és telefonszámot kizárólag a vélemény hitelességének ellenőrzésére használjuk.',
+                    gdprP2: '2. Telefonszám védelme: A telefonszám adatbázis szinten védett (Row Level Security), soha nem jelenik meg nyilvánosan, és nem adjuk át harmadik félnek.',
+                    gdprP3: '3. Moderálás, törlés és együttműködés: Minden véleményt manuálisan ellenőrzünk közzététel előtt. Adattörléshez vagy üzleti együttműködéshez keress minket e-mailben.',
+                    btnContact: '✉️ Kapcsolat / Együttműködés: contact.jobiq@gmail.com'
                 }
             };
             const t = dict[lang];
             document.getElementById('heroTitle').textContent = t.heroTitle;
             document.getElementById('heroSub').textContent = t.heroSub;
+            document.getElementById('btnDownloadApk').textContent = t.btnDl;
             document.getElementById('tabBtnJobs').textContent = t.tabJobs;
             document.getElementById('tabBtnReviews').textContent = t.tabRev;
             document.getElementById('tabBtnGdpr').textContent = t.tabGdpr;
@@ -568,11 +644,11 @@
             document.getElementById('lblCity').textContent = t.lblCity;
             document.getElementById('lblType').textContent = t.lblType;
             document.getElementById('btnSearch').textContent = t.btnSearch;
-            document.getElementById('gdprTitle').textContent = t.gdprTitle;
-            document.getElementById('gdprP1').innerHTML = t.gdprP1;
-            document.getElementById('gdprP2').innerHTML = t.gdprP2;
-            document.getElementById('gdprP3').innerHTML = t.gdprP3;
-            document.getElementById('btnContact').textContent = t.btnContact;
+            document.getElementById('gdprHeading').textContent = t.gdprHeading;
+            document.getElementById('gdprP1').textContent = t.gdprP1;
+            document.getElementById('gdprP2').textContent = t.gdprP2;
+            document.getElementById('gdprP3').textContent = t.gdprP3;
+            document.getElementById('btnContactEmail').textContent = t.btnContact;
         }
     </script>
     <script data-cfasync="false" src="https://bauval.org/14/bea4ba841fe300b47215feb066885c64"></script>
