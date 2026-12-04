@@ -1,18 +1,12 @@
 {
-  "name": "JobiQ — Căutare Joburi & Recenzii",
+  "name": "JobiQ — Cariera ta, fără compromisuri",
   "short_name": "JobiQ",
-  "description": "Găsește direct anunțuri individuale de angajare și verifică recenziile angajatorilor.",
-  "start_url": "./index.html",
+  "start_url": "/CautJOB/",
+  "scope": "/CautJOB/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
-  "orientation": "portrait",
   "icons": [
-    {
-      "src": "logo_jobiq.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
     {
       "src": "logo_jobiq.png",
       "sizes": "512x512",
