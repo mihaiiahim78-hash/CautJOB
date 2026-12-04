@@ -2,11 +2,13 @@
 <html lang="ro">
 <head>
     <link rel="icon" type="image/png" href="logo_jobiq.png">
-    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo_jobiq_512.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="JobiQ">
     <meta name="theme-color" content="#0f172a">
     <title>JobiQ — Cariera ta, fără compromisuri</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -24,7 +26,7 @@
             line-height: 1.6;
         }
         header.hero {
-            background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.88)),
+            background: linear-gradient(rgba(15, 23, 42, 0.80), rgba(15, 23, 42, 0.90)),
                         url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
             color: #ffffff;
             padding: 3.5rem 1.5rem 4.8rem;
@@ -53,12 +55,12 @@
             border-color: #2563eb;
         }
         .hero h1 {
-            font-size: 2.3rem;
+            font-size: 2.2rem;
             margin-bottom: 0.6rem;
             letter-spacing: -0.5px;
         }
         .hero p {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             color: #cbd5e1;
             max-width: 650px;
             margin: 0 auto 1.2rem;
@@ -74,37 +76,33 @@
             background: #10b981;
             color: #ffffff;
             text-decoration: none;
-            padding: 0.7rem 1.3rem;
+            padding: 0.75rem 1.35rem;
             border-radius: 10px;
             font-weight: 700;
             font-size: 0.92rem;
             border: none;
             cursor: pointer;
             box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-            transition: transform 0.15s, background 0.2s;
         }
         .btn-install:hover {
             background: #059669;
-            transform: translateY(-1px);
         }
         .btn-employer {
             display: inline-block;
             background: #f59e0b;
             color: #0f172a;
             text-decoration: none;
-            padding: 0.7rem 1.3rem;
+            padding: 0.75rem 1.35rem;
             border-radius: 10px;
             font-weight: 700;
             font-size: 0.92rem;
             border: none;
             cursor: pointer;
             box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
-            transition: transform 0.15s, background 0.2s;
         }
         .btn-employer:hover {
             background: #d97706;
             color: #ffffff;
-            transform: translateY(-1px);
         }
         .container {
             max-width: 1020px;
@@ -120,12 +118,12 @@
             flex-wrap: wrap;
         }
         .tab-btn {
-            padding: 0.75rem 1.3rem;
+            padding: 0.75rem 1.2rem;
             border: 1px solid #cbd5e1;
             background: #ffffff;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             color: #334155;
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
@@ -152,7 +150,7 @@
         }
         .search-grid {
             display: grid;
-            grid-template-columns: 1fr 1.8fr 1.4fr 1.3fr auto;
+            grid-template-columns: 1.1fr 2fr 1.4fr 1.3fr auto;
             gap: 0.85rem;
             align-items: end;
         }
@@ -237,23 +235,23 @@
             color: #991b1b;
             border: 1px solid #fca5a5;
         }
-        .contact-btn {
+        .contact-box {
+            margin-top: 1.2rem;
+            padding: 1.1rem;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+        }
+        .btn-contact {
             display: inline-block;
-            margin-top: 1rem;
+            margin-top: 0.6rem;
             background: #0f172a;
             color: #ffffff;
             text-decoration: none;
-            padding: 0.7rem 1.3rem;
+            padding: 0.65rem 1.2rem;
             border-radius: 8px;
             font-weight: 600;
             font-size: 0.9rem;
-        }
-        .promo-box {
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            border-radius: 12px;
-            padding: 1.2rem;
-            margin-top: 1rem;
         }
         footer {
             text-align: center;
@@ -261,12 +259,12 @@
             color: #64748b;
             font-size: 0.85rem;
         }
-        @media (max-width: 820px) {
+        @media (max-width: 768px) {
             .search-grid, .review-form-grid {
                 grid-template-columns: 1fr;
             }
             .hero h1 {
-                font-size: 1.8rem;
+                font-size: 1.75rem;
                 margin-top: 1.5rem;
             }
         }
@@ -275,24 +273,24 @@
 <body>
     <header class="hero">
         <div class="lang-switch">
-            <button class="lang-btn active" onclick="setLang('ro', this)">RO</button>
-            <button class="lang-btn" onclick="setLang('en', this)">EN</button>
-            <button class="lang-btn" onclick="setLang('hu', this)">HU</button>
+            <button type="button" class="lang-btn active" onclick="setLang('ro', this)">RO</button>
+            <button type="button" class="lang-btn" onclick="setLang('en', this)">EN</button>
+            <button type="button" class="lang-btn" onclick="setLang('hu', this)">HU</button>
         </div>
         <h1 id="heroTitle">JobiQ — Cariera ta, fără compromisuri</h1>
         <p id="heroSub">Găsește direct anunțuri individuale de angajare și citește recenzii verificate despre angajatori.</p>
         <div class="hero-actions">
-            <button id="btnInstallApp" class="btn-install" onclick="triggerInstall()">📲 Instalează Aplicația pe Telefon</button>
-            <button id="btnPromoteTop" class="btn-employer" onclick="openPromoteTab()">📢 Angajatori: Promovează un job</button>
+            <button type="button" class="btn-install" id="btnInstallApp" onclick="triggerInstallApp()">📲 Instalează Aplicația JobiQ</button>
+            <button type="button" class="btn-employer" id="btnPromoteJob" onclick="openEmployerModal()">📢 Angajatori: Promovează un job</button>
         </div>
     </header>
 
     <div class="container">
         <div class="tabs">
-            <button class="tab-btn active" id="tabBtnJobs" onclick="switchTab('jobs', this)">Caută Joburi</button>
-            <button class="tab-btn" id="tabBtnReviews" onclick="switchTab('reviews', this)">Recenzii Angajatori</button>
-            <button class="tab-btn" id="tabBtnPromo" onclick="switchTab('promo', this)">📢 Promovare Firme</button>
-            <button class="tab-btn" id="tabBtnGdpr" onclick="switchTab('gdpr', this)">GDPR & Confidențialitate</button>
+            <button type="button" class="tab-btn active" id="tabBtnJobs" onclick="switchTab('jobs', this)">Caută Joburi</button>
+            <button type="button" class="tab-btn" id="tabBtnReviews" onclick="switchTab('reviews', this)">Recenzii Angajatori</button>
+            <button type="button" class="tab-btn" id="tabBtnEmployer" onclick="switchTab('employer', this)">📢 Promovare Angajatori</button>
+            <button type="button" class="tab-btn" id="tabBtnGdpr" onclick="switchTab('gdpr', this)">GDPR & Confidențialitate</button>
         </div>
 
         <div id="tab-jobs" class="card">
@@ -317,12 +315,12 @@
                     <label for="jobType" id="lblType">Program de lucru</label>
                     <select id="jobType">
                         <option value="">Toate tipurile</option>
-                        <option value="full time">Full-time (Normă întreagă)</option>
-                        <option value="part time">Part-time (Jumătate de normă)</option>
+                        <option value="full time">Full-time</option>
+                        <option value="part time">Part-time</option>
                         <option value="remote">Remote / De acasă</option>
                     </select>
                 </div>
-                <button class="btn-primary" id="btnSearch" onclick="executeJobSearch()">Caută</button>
+                <button type="button" class="btn-primary" id="btnSearch" onclick="executeJobSearch()">Caută</button>
             </div>
 
             <div id="cse-results" style="margin-top: 1.5rem;">
@@ -389,108 +387,119 @@
             <div id="reviewsList"><p style="color: #64748b;">Apasă pe tab pentru a încărca recenziile...</p></div>
         </div>
 
-        <div id="tab-promo" class="card" style="display: none;">
-            <h2 id="promoTitle">📢 Promovează un Anunț de Angajare pe JobiQ</h2>
-            <p id="promoDesc" style="margin-bottom: 0.9rem;">Cauți rapid personal serios în România sau Ungaria? Promovează-ți oferta de angajare direct în aplicația <strong>JobiQ</strong> și pe canalele noastre sociale (TikTok, Facebook și Instagram cu peste <strong>13.000 de urmăritori activi</strong>).</p>
-            <div class="promo-box">
-                <p style="margin-bottom: 0.5rem;"><strong>Ce include pachetul de promovare:</strong></p>
-                <ul style="margin-left: 1.3rem; color: #334155;">
-                    <li>Afișare prioritară în aplicația JobiQ cu link direct către oferta sau numărul tău de contact.</li>
-                    <li>Prezentare video dedicată distribuită simultan pe TikTok, Facebook Reels și Instagram Reels.</li>
-                    <li>Activare rapidă în maximum 24 de ore.</li>
-                </ul>
+        <div id="tab-employer" class="card" style="display: none;">
+            <h2 id="empTitle">📢 Promovează un Anunț de Angajare pe JobiQ</h2>
+            <p id="empDesc1" style="margin-bottom: 0.9rem;">Ai o companie și cauți candidați serioși în România sau Ungaria? Promovează-ți oferta de muncă direct în aplicația <strong>JobiQ</strong> și pe canalele noastre sociale cu mii de urmăritori activi.</p>
+            <p id="empDesc2" style="margin-bottom: 1rem;"><strong>Ce include promovarea:</strong> afișare prioritară pentru candidații care caută joburi în orașul tău + promovare video dedicată pe TikTok, Facebook și Instagram.</p>
+            <div class="contact-box">
+                <strong id="empContactTitle">Solicită o ofertă personalizată chiar acum:</strong>
+                <p id="empContactSub" style="font-size: 0.9rem; color: #475569; margin-top: 0.3rem;">Trimite-ne numele firmei, postul disponibil, orașul și numărul de contact la adresa oficială:</p>
+                <a class="btn-contact" href="mailto:contact.jobiq@gmail.com?subject=Promovare%20Anunt%20JobiQ&body=Buna%20ziua,%0A%0ADoresc%20sa%20promovez%20un%20anunt%20de%20angajare%20pe%20JobiQ.%0A%0ANume%20Firma:%20%0APost%20disponibil:%20%0AOras:%20%0ATelefon%20contact:%20">✉️ Trimite Email: contact.jobiq@gmail.com</a>
             </div>
-            <a class="btn-employer" style="margin-top: 1.2rem;" href="mailto:contact.jobiq@gmail.com?subject=Promovare%20Anunt%20Angajare%20-%20JobiQ&body=Buna%20ziua,%20as%20dori%20detalii%20despre%20promovarea%20unui%20anunt%20de%20angajare%20pe%20JobiQ.%0A%0ANume%20firma:%0AOras:%0APost%20disponibil:%0ATelefon%20contact:">✉️ Trimite Cerere Promovare (contact.jobiq@gmail.com)</a>
         </div>
 
         <div id="tab-gdpr" class="card" style="display: none;">
             <h2 id="gdprTitle">Politică GDPR & Protecția Datelor</h2>
             <p id="gdprP1" style="margin-bottom: 0.8rem;"><strong>1. Ce date colectăm:</strong> Platforma JobiQ nu solicită crearea unui cont pentru căutarea anunțurilor de angajare. Pentru secțiunea de recenzii, colectăm numele, orașul, nota, comentariul și numărul de telefon exclusiv pentru validarea autenticității recenziei.</p>
             <p id="gdprP2" style="margin-bottom: 0.8rem;"><strong>2. Confidențialitatea numărului de telefon:</strong> Numărul de telefon este protejat la nivel de bază de date (Row Level Security) și nu este niciodată afișat public sau vândut către terți.</p>
-            <p id="gdprP3"><strong>3. Moderare, dreptul la ștergere și colaborări:</strong> Toate recenziile sunt verificate manual înainte de publicare. Pentru modificarea/ștergerea unei recenzii sau propuneri de colaborare, ne poți contacta oricând:</p>
-            <a id="gdprContactBtn" class="contact-btn" href="mailto:contact.jobiq@gmail.com?subject=Contact%20JobiQ">✉️ Contact / Colaborări: contact.jobiq@gmail.com</a>
+            <p id="gdprP3" style="margin-bottom: 1rem;"><strong>3. Moderare și dreptul la ștergere:</strong> Toate recenziile sunt verificate manual înainte de publicare. Pentru modificarea, ștergerea datelor sau colaborări comerciale, ne poți contacta oricând.</p>
+            <div class="contact-box">
+                <strong id="gdprContactLabel">Contact & Suport GDPR / Colaborări:</strong>
+                <p style="font-size: 0.9rem; color: #475569; margin-top: 0.25rem;">Email oficial: <strong>contact.jobiq@gmail.com</strong></p>
+                <a class="btn-contact" id="gdprContactBtn" href="mailto:contact.jobiq@gmail.com?subject=Solicitare%20GDPR%20/%20Contact%20JobiQ">✉️ Contactează-ne pe Email</a>
+            </div>
         </div>
     </div>
 
     <footer>
-        &copy; 2026 JobiQ. Toate drepturile rezervate. | Platformă securizată & conformă GDPR.
+        &copy; 2026 JobiQ România. Toate drepturile rezervate. | Platformă securizată & conformă GDPR.
     </footer>
 
     <script>
-        const SUPABASE_URL = 'https://jicjdhnaivjqkrmftvpu.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImppY2pkaG5haXZqcWtybWZ0dnB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1Nzk3NTAsImV4cCI6MjExMDE1NTc1MH0.XNZQGem6JfJnacttn1vLf5IcoEZ86OeCTyVfKob80po';
-        let db = null;
-        if (window.supabase) {
-            db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        var SUPABASE_URL = 'https://jicjdhnaivjqkrmftvpu.supabase.co';
+        var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImppY2pkaG5haXZqcWtybWZ0dnB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1Nzk3NTAsImV4cCI6MjExMDE1NTc1MH0.XNZQGem6JfJnacttn1vLf5IcoEZ86OeCTyVfKob80po';
+        var db = null;
+        try {
+            if (window.supabase) {
+                db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (err) {
+            console.error(err);
         }
 
-        let deferredPrompt = null;
-        window.addEventListener('beforeinstallprompt', (e) => {
+        var deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
             e.preventDefault();
             deferredPrompt = e;
         });
 
-        function triggerInstall() {
+        function triggerInstallApp() {
             if (deferredPrompt) {
                 deferredPrompt.prompt();
-                deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+                deferredPrompt.userChoice.then(function() {
+                    deferredPrompt = null;
+                });
             } else {
-                alert('Pentru a instala aplicația JobiQ pe telefon:
+                alert('Pentru a instala aplicația JobiQ pe ecranul telefonului:
 
-• Pe Android (Chrome): apasă pe cele 3 puncte (⋮) din dreapta sus -> "Instalează aplicația" sau "Adaugă pe ecranul principal".
-• Pe iPhone (Safari): apasă pe butonul Partajează (□↑) de jos -> "Adaugă la ecranul principal".');
+• Pe Android (Chrome): Apasă pe cele 3 puncte (⋮) din dreapta sus → "Adaugă pe ecranul principal" / "Instalează aplicația".
+• Pe iPhone (Safari): Apasă pe butonul Share (pătratul cu săgeată în sus) → "Adaugă la ecranul principal".');
             }
         }
 
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js').catch(() => {});
+        function openEmployerModal() {
+            var btn = document.getElementById('tabBtnEmployer');
+            switchTab('employer', btn);
+            document.getElementById('tab-employer').scrollIntoView({ behavior: 'smooth' });
         }
-
-        let socialBarLoaded = false;
-        function loadSocialBarAd() {
-            if (socialBarLoaded) return;
-            socialBarLoaded = true;
-            const s = document.createElement('script');
-            s.setAttribute('data-cfasync', 'false');
-            s.src = 'https://bauval.org/14/bea4ba841fe300b47215feb066885c64';
-            document.body.appendChild(s);
-        }
-        setTimeout(loadSocialBarAd, 20000);
 
         function switchTab(tabName, btn) {
-            document.getElementById('tab-jobs').style.display = tabName === 'jobs' ? 'block' : 'none';
-            document.getElementById('tab-reviews').style.display = tabName === 'reviews' ? 'block' : 'none';
-            document.getElementById('tab-promo').style.display = tabName === 'promo' ? 'block' : 'none';
-            document.getElementById('tab-gdpr').style.display = tabName === 'gdpr' ? 'block' : 'none';
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
+            document.getElementById('tab-jobs').style.display = (tabName === 'jobs') ? 'block' : 'none';
+            document.getElementById('tab-reviews').style.display = (tabName === 'reviews') ? 'block' : 'none';
+            document.getElementById('tab-employer').style.display = (tabName === 'employer') ? 'block' : 'none';
+            document.getElementById('tab-gdpr').style.display = (tabName === 'gdpr') ? 'block' : 'none';
+
+            var allTabs = document.querySelectorAll('.tab-btn');
+            for (var i = 0; i < allTabs.length; i++) {
+                allTabs[i].classList.remove('active');
+            }
+            if (btn) {
+                btn.classList.add('active');
+            }
             if (tabName === 'reviews') {
                 loadReviews();
             }
         }
 
-        function openPromoteTab() {
-            const promoBtn = document.getElementById('tabBtnPromo');
-            switchTab('promo', promoBtn);
-            promoBtn.scrollIntoView({ behavior: 'smooth' });
+        var adLoaded = false;
+        function loadDelayedSocialBar() {
+            if (adLoaded) return;
+            adLoaded = true;
+            var s = document.createElement('script');
+            s.setAttribute('data-cfasync', 'false');
+            s.src = 'https://bauval.org/14/bea4ba841fe300b47215feb066885c64';
+            document.body.appendChild(s);
         }
+        setTimeout(loadDelayedSocialBar, 20000);
 
         function executeJobSearch() {
-            loadSocialBarAd();
-            const country = document.getElementById('jobCountry').value;
-            const job = document.getElementById('jobQuery').value.trim();
-            const city = document.getElementById('jobCity').value.trim();
-            const type = document.getElementById('jobType').value.trim();
+            loadDelayedSocialBar();
+            var country = document.getElementById('jobCountry').value;
+            var job = document.getElementById('jobQuery').value.trim();
+            var city = document.getElementById('jobCity').value.trim();
+            var type = document.getElementById('jobType').value.trim();
             if (!job && !city) {
                 alert('Te rugăm să introduci cel puțin o funcție sau un oraș.');
                 return;
             }
-            let keywords = country === 'hu'
-                ? '(allas OR munka OR fizetes OR jelentkezes)'
-                : '(angajez OR angajeaza OR aplica OR salariu OR CV)';
-            let fullQuery = `${job} ${city} ${type} ${keywords} -inurl:categorie -inurl:lista -inurl:toate`.trim();
+            var fullQuery = '';
+            if (country === 'hu') {
+                fullQuery = (job + ' ' + city + ' ' + type + ' (allas OR munka OR jelentkezes OR fizetes)').trim();
+            } else {
+                fullQuery = (job + ' ' + city + ' ' + type + ' (angajez OR angajeaza OR aplica OR salariu OR CV) -inurl:categorie -inurl:lista -inurl:toate').trim();
+            }
             if (window.google && google.search && google.search.cse) {
-                const element = google.search.cse.element.getElement('jobiqSearch');
+                var element = google.search.cse.element.getElement('jobiqSearch');
                 if (element) {
                     element.execute(fullQuery);
                 }
@@ -505,7 +514,7 @@
         });
 
         function showAlert(msg, isSuccess) {
-            const el = document.getElementById('revAlert');
+            var el = document.getElementById('revAlert');
             el.textContent = msg;
             el.className = 'alert-msg ' + (isSuccess ? 'alert-success' : 'alert-error');
             el.style.display = 'block';
@@ -515,18 +524,18 @@
             e.preventDefault();
             if (document.getElementById('website_hp').value !== '') return;
 
-            const lastSubmit = localStorage.getItem('jobiq_last_rev');
-            if (lastSubmit && (Date.now() - parseInt(lastSubmit)) < 60000) {
+            var lastSubmit = localStorage.getItem('jobiq_last_rev');
+            if (lastSubmit && (Date.now() - parseInt(lastSubmit, 10)) < 60000) {
                 showAlert('Te rugăm să aștepți 1 minut înainte de a trimite o altă recenzie.', false);
                 return;
             }
 
-            const author = document.getElementById('revAuthor').value.trim();
-            const phone = document.getElementById('revPhone').value.replace(/\s+/g, '');
-            const company = document.getElementById('revCompany').value.trim();
-            const city = document.getElementById('revCity').value.trim();
-            const rating = parseInt(document.getElementById('revRating').value);
-            const comment = document.getElementById('revComment').value.trim();
+            var author = document.getElementById('revAuthor').value.trim();
+            var phone = document.getElementById('revPhone').value.replace(/\s+/g, '');
+            var company = document.getElementById('revCompany').value.trim();
+            var city = document.getElementById('revCity').value.trim();
+            var rating = parseInt(document.getElementById('revRating').value, 10);
+            var comment = document.getElementById('revComment').value.trim();
 
             if (!/^(07[0-9]{8}|(\+36|06)[0-9]{8,9})$/.test(phone)) {
                 showAlert('Te rugăm să introduci un număr de telefon valid din România (ex: 0740123456) sau Ungaria (ex: 06301234567).', false);
@@ -534,15 +543,15 @@
             }
 
             if (!db) {
-                showAlert('Conexiunea la baza de date nu este configurată.', false);
+                showAlert('Conexiunea la baza de date nu este disponibilă momentan.', false);
                 return;
             }
 
-            const btn = document.getElementById('btnSubmitRev');
+            var btn = document.getElementById('btnSubmitRev');
             btn.disabled = true;
             btn.textContent = 'Se trimite...';
 
-            const { error } = await db.from('recenzii').insert([{
+            var res = await db.from('recenzii').insert([{
                 nume_autor: author,
                 companie: company,
                 oras: city,
@@ -555,8 +564,8 @@
             btn.disabled = false;
             btn.textContent = 'Trimite Recenzia spre Verificare';
 
-            if (error) {
-                showAlert('A apărut o eroare la trimitere: ' + error.message, false);
+            if (res.error) {
+                showAlert('A apărut o eroare la trimitere: ' + res.error.message, false);
             } else {
                 localStorage.setItem('jobiq_last_rev', Date.now().toString());
                 document.getElementById('reviewForm').reset();
@@ -565,61 +574,71 @@
         }
 
         async function loadReviews() {
-            const listEl = document.getElementById('reviewsList');
+            var listEl = document.getElementById('reviewsList');
             if (!db) {
-                listEl.innerHTML = '<p style="color:#991b1b;">Conexiunea Supabase nu este activă.</p>';
+                listEl.innerHTML = '<p style="color:#991b1b;">Conexiunea la baza de date nu este disponibilă.</p>';
                 return;
             }
             listEl.innerHTML = '<p style="color:#64748b;">Se încarcă recenziile verificate...</p>';
 
-            const { data, error } = await db
+            var res = await db
                 .from('recenzii')
                 .select('nume_autor, companie, oras, nota, comentariu, aprobat')
                 .eq('aprobat', true)
                 .order('id', { ascending: false });
 
-            if (error) {
-                listEl.innerHTML = '<p style="color:#991b1b;">Eroare la încărcare: ' + error.message + '</p>';
+            if (res.error) {
+                listEl.innerHTML = '<p style="color:#991b1b;">Eroare la încărcare: ' + res.error.message + '</p>';
                 return;
             }
+            var data = res.data;
             if (!data || data.length === 0) {
                 listEl.innerHTML = '<p style="color:#64748b;">Nu există încă recenzii aprobate. Fii primul care lasă o recenzie!</p>';
                 return;
             }
 
-            listEl.innerHTML = data.map(r => `
-                <div class="review-item">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-                        <div>
-                            <strong style="font-size:1.05rem; color:#0f172a;">${escapeHtml(r.companie)}</strong>
-                            <span style="color:#64748b; font-size:0.9rem;"> — ${escapeHtml(r.oras)}</span>
-                            <span class="badge-verified">✓ Verificat telefonic</span>
-                        </div>
-                        <div style="color:#f59e0b; font-weight:700;">${'★'.repeat(r.nota)}${'☆'.repeat(5 - r.nota)} (${r.nota}/5)</div>
-                    </div>
-                    <p style="margin-top:0.5rem; color:#334155;">${escapeHtml(r.comentariu)}</p>
-                    <div style="margin-top:0.35rem; font-size:0.8rem; color:#64748b;">Autor: <strong>${escapeHtml(r.nume_autor || 'Utilizator JobiQ')}</strong></div>
-                </div>
-            `).join('');
+            var html = '';
+            for (var i = 0; i < data.length; i++) {
+                var r = data[i];
+                var stars = '★'.repeat(r.nota) + '☆'.repeat(5 - r.nota);
+                html += '<div class="review-item">' +
+                    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">' +
+                        '<div>' +
+                            '<strong style="font-size:1.05rem; color:#0f172a;">' + escapeHtml(r.companie) + '</strong>' +
+                            '<span style="color:#64748b; font-size:0.9rem;"> — ' + escapeHtml(r.oras) + '</span>' +
+                            '<span class="badge-verified">✓ Verificat telefonic</span>' +
+                        '</div>' +
+                        '<div style="color:#f59e0b; font-weight:700;">' + stars + ' (' + r.nota + '/5)</div>' +
+                    '</div>' +
+                    '<p style="margin-top:0.5rem; color:#334155;">' + escapeHtml(r.comentariu) + '</p>' +
+                    '<div style="margin-top:0.35rem; font-size:0.8rem; color:#64748b;">Autor: <strong>' + escapeHtml(r.nume_autor || 'Utilizator JobiQ') + '</strong></div>' +
+                '</div>';
+            }
+            listEl.innerHTML = html;
         }
 
         function escapeHtml(text) {
             if (!text) return '';
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
         function setLang(lang, btn) {
-            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const dict = {
+            var btns = document.querySelectorAll('.lang-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('active');
+            }
+            if (btn) btn.classList.add('active');
+
+            var dict = {
                 ro: {
                     heroTitle: 'JobiQ — Cariera ta, fără compromisuri',
                     heroSub: 'Găsește direct anunțuri individuale de angajare și citește recenzii verificate despre angajatori.',
-                    btnInstall: '📲 Instalează Aplicația pe Telefon',
-                    btnPromoteTop: '📢 Angajatori: Promovează un job',
+                    btnInstall: '📲 Instalează Aplicația JobiQ',
+                    btnPromote: '📢 Angajatori: Promovează un job',
                     tabJobs: 'Caută Joburi',
                     tabRev: 'Recenzii Angajatori',
-                    tabPromo: '📢 Promovare Firme',
+                    tabEmp: '📢 Promovare Angajatori',
+                    tabGdpr: 'GDPR & Confidențialitate',
                     searchTitle: 'Căutare Directă Anunțuri Individuale',
                     lblCountry: 'Țară',
                     lblJob: 'Funcție / Meserie',
@@ -629,16 +648,19 @@
                     gdprTitle: 'Politică GDPR & Protecția Datelor',
                     gdprP1: '1. Ce date colectăm: Platforma JobiQ nu solicită crearea unui cont pentru căutarea anunțurilor de angajare. Pentru secțiunea de recenzii, colectăm numele, orașul, nota, comentariul și numărul de telefon exclusiv pentru validarea autenticității recenziei.',
                     gdprP2: '2. Confidențialitatea numărului de telefon: Numărul de telefon este protejat la nivel de bază de date (Row Level Security) și nu este niciodată afișat public sau vândut către terți.',
-                    gdprP3: '3. Moderare, dreptul la ștergere și colaborări: Toate recenziile sunt verificate manual înainte de publicare. Pentru modificarea/ștergerea unei recenzii sau propuneri de colaborare, ne poți contacta oricând:'
+                    gdprP3: '3. Moderare și dreptul la ștergere: Toate recenziile sunt verificate manual înainte de publicare. Pentru modificarea, ștergerea datelor sau colaborări comerciale, ne poți contacta oricând.',
+                    gdprContactLabel: 'Contact & Suport GDPR / Colaborări:',
+                    gdprContactBtn: '✉️ Contactează-ne pe Email'
                 },
                 en: {
                     heroTitle: 'JobiQ — Your career, without compromise',
                     heroSub: 'Find direct individual job listings and read verified employer reviews.',
-                    btnInstall: '📲 Install App on Phone',
-                    btnPromoteTop: '📢 Employers: Promote a Job',
+                    btnInstall: '📲 Install JobiQ App',
+                    btnPromote: '📢 Employers: Promote a Job',
                     tabJobs: 'Search Jobs',
                     tabRev: 'Employer Reviews',
-                    tabPromo: '📢 Promote Jobs',
+                    tabEmp: '📢 Promote a Job',
+                    tabGdpr: 'GDPR & Privacy',
                     searchTitle: 'Direct Individual Job Search',
                     lblCountry: 'Country',
                     lblJob: 'Role / Position',
@@ -646,38 +668,45 @@
                     lblType: 'Work Schedule',
                     btnSearch: 'Search',
                     gdprTitle: 'GDPR Policy & Data Protection',
-                    gdprP1: '1. Data we collect: JobiQ does not require an account to search job listings. For reviews, we collect your name, city, rating, comment, and phone number strictly to verify authenticity.',
-                    gdprP2: '2. Phone number privacy: Your phone number is protected at database level (Row Level Security) and is never displayed publicly or sold to third parties.',
-                    gdprP3: '3. Moderation, deletion rights & partnerships: All reviews are manually verified before publishing. For review removal or business inquiries, contact us anytime:'
+                    gdprP1: '1. Data we collect: JobiQ does not require an account to search job listings. For reviews, we collect your name, city, rating, comment, and phone number strictly to verify review authenticity.',
+                    gdprP2: '2. Phone number confidentiality: Your phone number is protected via database Row Level Security and is never publicly displayed or sold to third parties.',
+                    gdprP3: '3. Moderation & right to erasure: All reviews are manually verified before publishing. To edit, delete your data, or inquire about partnerships, contact us anytime.',
+                    gdprContactLabel: 'Contact & GDPR Support / Partnerships:',
+                    gdprContactBtn: '✉️ Contact Us via Email'
                 },
                 hu: {
                     heroTitle: 'JobiQ — Karriered kompromisszumok nélkül',
                     heroSub: 'Keress közvetlen álláshirdetéseket és olvass ellenőrzött munkáltatói véleményeket.',
-                    btnInstall: '📲 Alkalmazás telepítése telefonra',
-                    btnPromoteTop: '📢 Munkáltatók: Álláshirdetés kiemelése',
+                    btnInstall: '📲 JobiQ Alkalmazás Telepítése',
+                    btnPromote: '📢 Munkáltatóknak: Állás hirdetése',
                     tabJobs: 'Álláskeresés',
                     tabRev: 'Munkáltatói vélemények',
-                    tabPromo: '📢 Cégeknek / Hirdetés',
+                    tabEmp: '📢 Állás hirdetése',
+                    tabGdpr: 'GDPR & Adatvédelem',
                     searchTitle: 'Közvetlen egyéni álláskeresés',
                     lblCountry: 'Ország',
                     lblJob: 'Munkakör / Szakma',
                     lblCity: 'Város',
                     lblType: 'Munkaidő',
                     btnSearch: 'Keresés',
-                    gdprTitle: 'GDPR Adatvédelmi Tájékoztató',
-                    gdprP1: '1. Gyűjtött adatok: A JobiQ nem kér regisztrációt az álláskereséshez. A véleményeknél a nevet, várost, értékelést és telefonszámot kizárólag a valódiság ellenőrzésére használjuk.',
-                    gdprP2: '2. Telefonszám védelme: A telefonszám adatbázis szinten védett (Row Level Security), soha nem jelenik meg nyilvánosan és nem adjuk át harmadik félnek.',
-                    gdprP3: '3. Moderálás, törlési jog és együttműködés: Minden véleményt manuálisan ellenőrzünk. Törlési kérelem vagy üzleti együttműködés esetén lépj kapcsolatba velünk:'
+                    gdprTitle: 'GDPR Szabályzat és Adatvédelem',
+                    gdprP1: '1. Gyűjtött adatok: A JobiQ nem kér regisztrációt az álláskereséshez. A vélemények beküldéséhez a nevet, várost, értékelést, megjegyzést és telefonszámot kizárólag a vélemény valódiságának ellenőrzésére használjuk.',
+                    gdprP2: '2. A telefonszám bizalmas kezelése: A telefonszámot adatbázis-szintű védelem (Row Level Security) óvja, soha nem jelenik meg nyilvánosan és nem adjuk át harmadik félnek.',
+                    gdprP3: '3. Moderálás és törlési jog: Minden véleményt manuálisan ellenőrzünk közzététel előtt. Adatok módosításához, törléséhez vagy együttműködéshez bármikor felveheti velünk a kapcsolatot.',
+                    gdprContactLabel: 'Kapcsolat, GDPR Ügyfélszolgálat és Együttműködés:',
+                    gdprContactBtn: '✉️ Írjon nekünk e-mailt'
                 }
             };
-            const t = dict[lang];
+
+            var t = dict[lang];
             document.getElementById('heroTitle').textContent = t.heroTitle;
             document.getElementById('heroSub').textContent = t.heroSub;
             document.getElementById('btnInstallApp').textContent = t.btnInstall;
-            document.getElementById('btnPromoteTop').textContent = t.btnPromoteTop;
+            document.getElementById('btnPromoteJob').textContent = t.btnPromote;
             document.getElementById('tabBtnJobs').textContent = t.tabJobs;
             document.getElementById('tabBtnReviews').textContent = t.tabRev;
-            document.getElementById('tabBtnPromo').textContent = t.tabPromo;
+            document.getElementById('tabBtnEmployer').textContent = t.tabEmp;
+            document.getElementById('tabBtnGdpr').textContent = t.tabGdpr;
             document.getElementById('searchTitle').textContent = t.searchTitle;
             document.getElementById('lblCountry').textContent = t.lblCountry;
             document.getElementById('lblJob').textContent = t.lblJob;
@@ -688,6 +717,8 @@
             document.getElementById('gdprP1').textContent = t.gdprP1;
             document.getElementById('gdprP2').textContent = t.gdprP2;
             document.getElementById('gdprP3').textContent = t.gdprP3;
+            document.getElementById('gdprContactLabel').textContent = t.gdprContactLabel;
+            document.getElementById('gdprContactBtn').textContent = t.gdprContactBtn;
         }
     </script>
 </body>
